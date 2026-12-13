@@ -43,14 +43,17 @@ Setup installs all of these into your OS folder (`.agents/skills/` and `tools/`)
 
 ## Start
 
-1. Make a folder for your OS and copy this kit into it as `_starter`:
+1. Get the kit, make a folder for your OS, and copy the kit into it as `_starter`:
    ```
+   git clone <this repo's URL> ~/personal-os-starter
    mkdir ~/my-os
-   cp -R /path/to/personal-os-starter ~/my-os/_starter
+   cp -R ~/personal-os-starter ~/my-os/_starter
    rm -rf ~/my-os/_starter/.git
    cd ~/my-os
    ```
-   The agent can only read inside the folder you open, which is why the kit goes inside.
+   Keep `~/personal-os-starter` as it is: `git pull` there gets kit updates later. Your OS in
+   `~/my-os` becomes its own, separate repo.
+   The agent can only read inside the folder you open, which is why the kit is copied inside.
    `_starter/` is ignored by git and deleted at the end of setup.
 2. Open the folder in your agent:
    - **Gemini CLI:** run `gemini` in `~/my-os`. If it asks whether to trust the folder, say yes.
@@ -96,9 +99,11 @@ data. The root `AGENTS.md` of your OS has the questions to start from.
 
 ## Updating the skills
 
-When a newer version of this kit arrives, copy its `skills/<name>/` folders over the ones in
-your OS's `.agents/skills/`, and `tools/os-search/` over yours. Your own files (`life/`,
-`profile/`, `_system/kata-template.md`, logs) are never part of the kit, so they are untouched.
+When the kit changes, run `git pull` in `~/personal-os-starter`, then copy its
+`skills/<name>/` folders over the ones in `~/my-os/.agents/skills/`, and `tools/os-search/`
+over `~/my-os/tools/os-search/`. Your own files (`life/`, `profile/`,
+`_system/kata-template.md`, logs) are never part of the kit, so they are untouched. Start a new
+agent session afterwards so it loads the new skills.
 
 ## Ideas for later
 
