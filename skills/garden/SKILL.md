@@ -23,7 +23,8 @@ Never copy the checks into this file.
   files, broken symlinks.
 - **Broken links:** relative markdown links whose target does not exist.
 - **Orphans:** markdown files that no other file links to (a link to their folder counts),
-  excluding charters, root files, logs, `_system/` files, `reviews/` files and tool READMEs. Propose linking or
+  excluding charters, root files, logs, `_system/` files, `reviews/` files, the inbox file
+  and tool READMEs. Propose linking or
   archiving.
 - **Empty structure:** folders with no files, and charter sections that are still only a
   template placeholder (`{{...}}`). While `_system/onboarding.md` exists, placeholders in areas

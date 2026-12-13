@@ -54,6 +54,8 @@ to the workspace (for example a synced inbox folder).
 - **Never store secrets**: passwords, account numbers, card numbers, ID or tax numbers, door
   codes. If the owner offers one, say you will record only where it is kept, and do not
   repeat the secret back in your reply.
+- **A one-off to-do with no task app:** put it in the module it belongs to, as a "Next step"
+  line with a date. The kata's Capture section brings it up.
 - **When an app is not reachable** (calendar, task app): tell the owner in one line what to
   add to the app themselves, and add one line to `_system/pending.md`
   (format: `- YYYY-MM-DD - <what the owner must do>`, for example
@@ -84,7 +86,8 @@ Templates contain `{{...}}` placeholders. They are the to-fill list:
   - In any other section, delete the placeholder; delete the section if nothing is left in it.
   - Delete the template's HTML guidance comments, and "Files in this module" if it lists nothing.
 - `{{kata day}}` stays **exactly as written** until Phase C replaces it. Do not paraphrase it.
-- After onboarding, no `{{` may remain anywhere (`garden` flags it).
+- After onboarding, no `{{` may remain outside `.agents/` (the installed kit keeps its own
+  templates there). `garden` flags any it finds.
 
 **Sections that always stay**, even when empty, because later rituals read them. `garden` does
 not flag `(not yet known)`:
@@ -258,8 +261,8 @@ dry-run kata.
 
 When the owner wants a new area (for example "add a travel area"):
 1. Create `OS/life/<area>/AGENTS.md` from `SETUP/templates/module-charter.md`.
-2. Add its row to the module map in the root `AGENTS.md` (status `scaffolded`) and its entry
-   to `CONTEXT.md`.
+2. Add its row to the module map in the root `AGENTS.md` and its entry to `CONTEXT.md`. Status:
+   `scaffolded`, or `active` straight away if step 3 runs now.
 3. Run its interview from `SETUP/questions/<area>.md`, or the custom-area shape from Phase B,
    following "How to interview" and "Placeholders". Then set it `active`.
 4. Ask whether it belongs in this quarter's focus; if yes, say that changes at the next

@@ -21,4 +21,5 @@ Keep this to 1-3 items. More than three is not a focus.
 - {{Something the owner is choosing not to work on, and why.}}
 
 ## How we will know
-{{The check the quarterly review will use to score this quarter.}}
+{{One line on how the quarter will be judged. Point to each goal's tracker in its charter;
+do not repeat the numbers here (one fact, one home).}}

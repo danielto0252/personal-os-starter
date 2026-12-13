@@ -80,11 +80,12 @@ Status: _active_ = being worked now; _scaffolded_ = charter written, little cont
     `tools/os-search/os-search query "X"` first and read only the returned line ranges.
 13. **Status at session start.** In the first reply of a session, say in one line what is due,
     and nothing if nothing is:
-    - kata overdue (last real entry in `_system/kata-log.md` older than 8 days);
+    - kata overdue (last real entry in `_system/kata-log.md` older than 8 days; if there is no
+      real entry yet, 8 days after setup finished);
     - inbox entries waiting (the inbox named in `connections.md`);
     - lines in `_system/pending.md`;
     - quarterly review due (the quarter named in `focus.md` has ended and `reviews/` has no file
-      for it).
+      for it; the same rule as the `quarterly-review` skill).
     Example: "Due: kata (10 days), 3 inbox entries, quarterly review for Q1." Then answer the
     owner's actual message.
 

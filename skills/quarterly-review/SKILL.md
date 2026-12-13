@@ -62,8 +62,8 @@ Every confirmed carried item leaves with one verdict: **commit with a date**, **
 6. Ask once: does the kata template still fit? Edit `_system/kata-template.md` if not.
 
 ## 4. Write back
-- **The review file:** `reviews/<YYYY>-Q<n>.md`, created at the start of step 3 and completed
-  here. It holds the corrected digest, the reflection answers in the owner's words, the carry
+- **The review file:** `reviews/<YYYY>-Q<n>.md`. Write it at the start of step 3 from the
+  corrected digest and the reflection answers, then complete it here. It holds the corrected digest, the reflection answers in the owner's words, the carry
   verdicts, the old goals with their scores, the new goals and the new focus. It is the record
   of goals over time, so the charters only ever hold the current goal.
 - Dated commits become tasks or reminders in the owner's task app (ask first). If the app is
