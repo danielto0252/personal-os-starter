@@ -1,0 +1,17 @@
+# Connections
+
+Every app and service the OS can reach, or defers to. This table is the source of truth for
+"where does X live". When an app owns something (a calendar owns the schedule), the OS reads
+and writes through that app and never keeps its own copy (house rule 3).
+
+| What | App or service | How the agent reaches it | Access | Notes |
+|---|---|---|---|---|
+| Schedule | {{calendar app}} | {{connector / CLI / not reachable, owner relays}} | {{read / read-write}} | |
+| Tasks and reminders | {{task app}} | {{...}} | {{...}} | |
+| Notes | {{notes app}} | {{...}} | {{...}} | |
+| Documents | {{drive or folder}} | {{...}} | read only | Pointers only, never copies |
+| Phone capture inbox | {{synced inbox.md path, or email label}} | {{...}} | read, then clear | Swept by `sweep-inbox` |
+| Durable home (year-end) | {{notes folder / drive folder / archives/}} | {{...}} | write new files only | Used by the annual review |
+
+**Access words:** "read only" means the agent never changes anything there. "write new files
+only" means it may add, but never edit or delete, what is already there.

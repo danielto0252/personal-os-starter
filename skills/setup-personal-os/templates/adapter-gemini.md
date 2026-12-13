@@ -1,0 +1,30 @@
+# Adapter: Gemini CLI and Antigravity
+
+Everything in this OS is plain markdown that says "the agent". This file holds the only
+harness-specific wiring. If you change harness, write a new adapter beside this one.
+
+Checked against the vendors' docs on {{YYYY-MM-DD}}. These tools change fast: if something
+stops loading, check their current docs first.
+
+## Context discovery
+- **Canonical file:** `AGENTS.md`, at the root and in each module folder. There is no second
+  copy under another name.
+- **Gemini CLI** reads `GEMINI.md` by default. `.gemini/settings.json` in this repo sets
+  `"context": {"fileName": ["AGENTS.md"]}` so it reads `AGENTS.md` instead.
+- **Antigravity:** `.agents/rules/os.md` is an always-on rule that tells the agent to read the
+  root `AGENTS.md` and the nearest module charter. If Antigravity already loads `AGENTS.md`
+  by itself, the rule is harmless.
+
+## Skills
+- Workspace skills live in `.agents/skills/<name>/SKILL.md`. Gemini CLI and Antigravity both
+  read this folder.
+- Gemini CLI: skills may need to be turned on in settings (they were experimental when this
+  was written). Check with `gemini skills list` or `/skills`.
+- Antigravity: workflows (slash commands) live in `.agents/workflows/`. To start a ritual
+  with a slash command, add a one-line workflow that says "run the kata skill".
+
+## Guardrails
+Neither harness reads a permission file from this OS. Set them in the harness:
+- Ask before running shell commands in this repo (Gemini CLI default; Antigravity: set
+  terminal execution to "request review").
+- Never let the agent send, post or share anything without asking (house rule 4).

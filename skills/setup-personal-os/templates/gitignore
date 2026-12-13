@@ -1,0 +1,10 @@
+# Search index: a cache, rebuilt on demand
+.os-search/
+
+# OS junk
+.DS_Store
+*.swp
+
+# Never commit secrets
+.env
+*.key

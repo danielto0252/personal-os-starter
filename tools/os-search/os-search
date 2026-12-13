@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""Entry point: `tools/os-search/os-search "query"`. See README.md."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from os_search import main  # noqa: E402
+
+sys.exit(main())
