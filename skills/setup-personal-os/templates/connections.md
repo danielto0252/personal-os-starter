@@ -13,5 +13,12 @@ and writes through that app and never keeps its own copy (house rule 3).
 | Phone capture inbox | {{synced inbox.md path, or email label}} | {{...}} | read, then clear | Swept by `sweep-inbox` |
 | Durable home (year-end) | {{notes folder / drive folder / archives/}} | {{...}} | write new files only | Used by the annual review |
 
-**Access words:** "read only" means the agent never changes anything there. "write new files
-only" means it may add, but never edit or delete, what is already there.
+**Access words** (use only these):
+- **read-write** - the agent can read and change it (still asks before outward actions).
+- **read only** - the agent can read but never changes anything there.
+- **write new files only** - it may add, but never edit or delete, what is already there.
+- **not reachable: owner relays** - the agent cannot connect; the owner passes things on.
+  Items the owner must add go to `_system/pending.md`.
+
+List every outside service a module relies on (banks, vet portal, fitness app), not only the
+core apps, so `garden` can check the map.

@@ -21,11 +21,14 @@ Never copy the checks into this file.
 - **Junk (SAFE tier, may be removed without asking):** empty files, `.DS_Store`, editor swap
   files, broken symlinks.
 - **Broken links:** relative markdown links whose target does not exist.
-- **Orphans:** markdown files that no other file links to and that are not a charter, the
-  root files, or a log. Propose linking or archiving.
+- **Orphans:** markdown files that no other file links to (a link to their folder counts),
+  excluding charters, root files, logs, `_system/` files and tool READMEs. Propose linking or
+  archiving.
 - **Empty structure:** folders with no files, and charter sections that are still only a
   template placeholder (`{{...}}`). While `_system/onboarding.md` exists, placeholders in areas
-  not yet `done` are expected: skip them.
+  not yet `done` are expected: skip them. Sections marked `(not yet known)` are deliberate:
+  never flag them as hollow.
+- **Pending list:** lines in `_system/pending.md` older than 14 days: ask whether they were done.
 - **Secrets check:** anything that looks like a password, a long digit string that could be an
   account or ID number, or an API key. Flag it at the top of the report; propose replacing it
   with "kept in <place>".

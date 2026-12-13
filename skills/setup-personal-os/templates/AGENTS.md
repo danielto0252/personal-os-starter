@@ -48,8 +48,9 @@ Status: _active_ = being worked now; _scaffolded_ = charter written, little cont
 | [`profile/`](profile/) | Who {{owner}} is: about, values and goals, principles. |
 | [`life/`](life/) | The life-area modules. |
 | [`tools/`](tools/) | Helper tools, such as `os-search`. |
+| `reviews/` | This year's quarterly and annual reviews. Moved to the durable home each January. Created on first use. |
 | `archives/` | Old things kept out of the way, by year. Created on first use. |
-| [`_system/`](_system/) | OS internals: kata template and log, garden log, adapters. |
+| [`_system/`](_system/) | OS internals: kata template and log, garden log, pending list, adapters. |
 | [`GARDEN.md`](GARDEN.md) | This OS's own drift and clutter checks, run by `garden`. |
 
 ## House rules (how the agent behaves here)

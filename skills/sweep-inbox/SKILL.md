@@ -16,7 +16,9 @@ skill empties it into the OS. The inbox is a **queue, not a log**: after a sweep
 If it is empty, say "Inbox empty" in one line and stop.
 
 ## 2. Route every entry
-For each entry, pick exactly one home:
+For each entry, pick one home per part. An entry that holds two things (a fact and a to-do,
+like "dog sick after new chew, ask vet") is split, and each part is routed. If the calendar or
+task app is not reachable, add the item to `_system/pending.md` and tell the owner.
 
 | The entry is | Home |
 |---|---|
@@ -37,7 +39,8 @@ Rules:
 - Date anything that can go stale.
 
 ## 3. Drain and report
-- **Synced file:** remove each routed entry, leaving the header. Never delete the file.
+- **Synced file:** remove each routed entry below the `---` line, leaving the header. Never
+  delete the file.
 - **Email label:** remove the inbox label from each processed message and add a "done" label if
   the owner has one. Never delete mail.
 

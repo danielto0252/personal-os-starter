@@ -40,8 +40,11 @@ Scaffolding takes five minutes; filling takes a few sessions.
 - **Never store secrets**: passwords, account numbers, card numbers, ID or tax numbers, door
   codes. If the owner offers one, say you will record only where it is kept, and do not
   repeat the secret back in your reply.
-- **When an app is not reachable** (calendar, task app): record the fact and date in the
-  module, and tell the owner in one line what to add to the app themselves.
+- **When an app is not reachable** (calendar, task app): tell the owner in one line what to
+  add to the app themselves, and add one line to `_system/pending.md`
+  (`- YYYY-MM-DD - add to <app>: <item>`; create the file on first use). The kata clears it.
+  Standing facts (a birthday, a medicine interval) still belong in the module; one-off events
+  and to-dos do not.
 - **Quarters:** "this quarter" is the current calendar quarter, unless fewer than 3 weeks of
   it are left; then plan for the next quarter.
 - **Other people's private details**: record what the owner needs, ask before recording
@@ -59,7 +62,14 @@ Templates contain `{{...}}` placeholders. They are the to-fill list:
   place**, including whole charter sections (vision, goal, standing facts). Phase B fills them.
 - At the end of an area's own interview, delete any placeholder or section in that area's
   files that is still unfilled. After onboarding, no `{{` may remain anywhere (`garden` flags it).
-- `{{kata day}}` stays until Phase C sets it.
+- `{{kata day}}` stays **exactly as written** until Phase C replaces it. Do not paraphrase it.
+
+**Sections that always stay**, even when empty (later rituals read them). Where there is no
+answer yet, write `(not yet known)` instead of the placeholder; `garden` does not flag these:
+- Every charter: Purpose, Vision, Goal, Standing facts, How the OS should help here.
+- `profile/about-me.md`: To learn over time. `profile/values-goals.md`: What a good year looks like.
+- `profile/principles.md` stays as a file even with no principles yet.
+Any other template section with no content after its area is done is deleted.
 
 ## Phase A - scaffold
 
@@ -80,7 +90,7 @@ Ask these one at a time:
    cannot read email.
 6. "Once a year we move the year's logs out of the OS to keep it small. Where should they go: a
    folder in your notes app, a cloud drive folder, or an archives folder inside the OS?"
-   Recommend `archives/<year>/` inside the OS if unsure.
+   Recommend `archives/` inside the OS if unsure (one subfolder per year).
 
 Then build the OS from `STARTER/skills/setup-personal-os/templates/`, replacing every
 `{{...}}` placeholder with real content or deleting the line:
@@ -161,7 +171,7 @@ Follow `STARTER/skills/setup-personal-os/kata-design.md`. It produces
 
 1. Teach the loop in five lines:
    - "Say **sweep my inbox** at the start of a session when you have captured things."
-   - "Run the **kata** every {{kata day}}."
+   - "Run the **kata** every <the day from `_system/kata-template.md`>."
    - "Run **quarterly-review** at the start of each quarter; in January use annual mode."
    - "Say **garden** whenever things feel messy."
    - "Just talk to me about your life; I will keep the OS up to date as we go."

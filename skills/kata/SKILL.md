@@ -13,8 +13,11 @@ available, ask for day, window and sections one at a time and write the template
 
 ## 1. Resolve the window (before anything else)
 
-Read the template's day and window, and the last real entry in the kata output (entries
-marked `(dry run)` do not count).
+**Dry run** (asked for by name, for example during setup): the window is the 7 days ending
+today, the refuse and long-gap rules do not apply, and the entry heading ends with
+`(dry run)`. Dry-run entries never count as real entries for any rule below.
+
+Read the template's day and window, and the last real entry in the kata output.
 - **Candidate window:** the most recent complete window that ends on or before today.
 - **Refuse, already done:** if the output already has a real entry for that window, say which
   window and stop.
@@ -51,6 +54,8 @@ Standard behaviours for common sections:
   or focus. If the owner starts reshaping a goal, say that belongs to the quarterly review.
 - **Capture:** route each item to its home: an event to the calendar, a to-do to the task app,
   a fact to its module. Ask before creating anything in another app.
+- **Pending list:** if `_system/pending.md` has items (things the owner was asked to add to an
+  app the agent cannot reach), ask which were added and delete those lines.
 - **One question:** pick a real gap (the profile's "To learn over time" list, a thin charter
   section). Skippable. File the answer immediately and say where. If there is no real gap,
   skip the section; never invent a question.

@@ -55,10 +55,10 @@ Every confirmed carried item leaves with one verdict: **commit with a date**, **
 6. Ask once: does the kata template still fit? Edit `_system/kata-template.md` if not.
 
 ## 4. Write back
-- The review itself: a new file `archives/reviews/<YYYY>-Q<n>.md` (annual:
-  `archives/reviews/<YYYY>-annual.md`) holding the corrected digest, the reflection answers in the
-  owner's words, the carry verdicts, goal scores and the new focus. If the owner chose a notes app
-  as the durable home, put it there instead and keep a one-line pointer in `decisions/log.md`.
+- The review itself: a new file `reviews/<YYYY>-Q<n>.md` (annual: `reviews/<YYYY>-annual.md`)
+  holding the corrected digest, the reflection answers in the owner's words, the carry
+  verdicts, goal scores and the new focus. Reviews stay in the repo (searchable) for the year;
+  annual mode moves them to the durable home with the logs.
 - Dated commits become tasks or reminders in the owner's task app (ask first).
 - Durable self-knowledge goes to `profile/`.
 - A decision-log entry: "Quarterly review <quarter>: focus set to ...".
@@ -66,28 +66,43 @@ Every confirmed carried item leaves with one verdict: **commit with a date**, **
 
 ## Annual mode only - year-end consolidation
 
-Run after step 4. Running logs live in the repo for one year, then move to the **durable home**
-named in `connections.md`. The repo keeps only what is live.
+Run after step 4 (so `reviews/<YYYY>-annual.md` exists). Running logs and the year's reviews
+live in the repo for one year, then move to the **durable home** named in `connections.md`. The
+repo keeps only what is live.
 
-1. **Widen the reflection:** read the year's four quarterly reviews together; ask what the year
-   taught, against `profile/values-goals.md` "What a good year looks like". Update that file.
+**Naming in the durable home:** one folder per year, `<durable home>/<YYYY>/`. Each moved file is
+named for its path with `/` turned into `-` and the year added: `decisions/log.md` becomes
+`decisions-log-2026.md`, `_system/kata-log.md` becomes `kata-log-2026.md`. Moved files keep their
+marker line; the grep below skips the durable home when it is inside the repo.
+
+1. **Widen the reflection:** read the year's quarterly reviews in `reviews/` together; ask what
+   the year taught, against `profile/values-goals.md` "What a good year looks like". Update that file.
 2. **Find the year's logs by marker, not by memory:**
    `grep -rl "^<!-- log-lifecycle: annual -->" --include="*.md" . | grep -v "^./archives/"`
 3. **For each marked file:**
-   - Distill the year's patterns (what recurred, what was followed through, what slipped) into the
-     annual review file.
-   - **Move** the full year's content to the durable home as a new file named
-     `<file name> <YYYY>.md` (for example `kata-log 2026.md`). Never edit anything already there.
-   - Reset the file in the repo to its header (everything above the first entry), keeping the
-     marker line.
-   - Keep in the repo only anchors the OS still computes from (for example a last-done date in a
-     maintenance table).
-   One copy, never two: after the move, the year's content lives only in the durable home.
-4. **Goals and focus:** after the look-ahead decided what carries forward, move last year's goal
-   blocks' history into the annual review file. The charters keep only the new goals.
-5. **Calendar:** propose the year's recurring dates from the modules (birthdays, anniversaries,
+   - Distill the year's patterns (what recurred, what was followed through, what slipped) into
+     `reviews/<YYYY>-annual.md`.
+   - **Move** the full year's content to the durable home under the naming rule above. Never edit
+     anything already there.
+   - Reset the file in the repo to its header: everything above the first dated entry (the
+     marker, the title, the format notes and any `---` line).
+   - **Carry forward what is still live**, right after the header:
+     - `decisions/log.md`: a short `## Still in force from <YYYY>` list, one line per decision that
+       still binds, each with its date and the archive file name. Then fix any pointer in the
+       modules that pointed into the old log.
+     - Kata log: copy the last real entry's stance block, headed `## Carried stance from <YYYY>`,
+       so the first kata of the new year can score against it.
+     - Other logs: only anchors the OS still computes from (for example a last-done date).
+   One copy, never two: apart from the carried lines, the year's content lives only in the
+   durable home.
+4. **Reviews:** after the annual review file is complete, move the year's `reviews/<YYYY>-*.md`
+   files to the durable home too.
+5. **Goals and focus:** after the look-ahead decided what carries forward, move last year's goal
+   blocks' history into the annual review file before it moves. The charters keep only the new goals.
+6. **Calendar:** propose the year's recurring dates from the modules (birthdays, anniversaries,
    pet medicines and vet visits, car and home maintenance, renewals). Create them only after the
-   owner approves the list.
-6. **Garden:** run `garden` over the whole repo once the move is done.
-7. Decision-log entry (in the freshly reset log): "Year <YYYY> consolidated to <durable home>".
+   owner approves the list. If the calendar is not reachable, put the approved list in
+   `_system/pending.md`.
+7. **Garden:** run `garden` over the whole repo once the move is done.
+8. Decision-log entry (in the freshly reset log): "Year <YYYY> consolidated to <durable home>".
    Commit.

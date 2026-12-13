@@ -6,7 +6,8 @@ Partner, children, parents, siblings, close friends who are family in practice. 
 **Opening (brain dump):** "Tell me about the people closest to you: who they are, where they
 live, what is going on with them, and how you want to show up for them."
 
-File one short section per person. Then ask the core questions the dump did not answer.
+File one `### <name>` section per person under the charter's "Standing facts". Then ask the
+core questions the dump did not answer.
 
 ## Core
 1. **People.** For each person: name, relationship, where they live. -> one section per person.

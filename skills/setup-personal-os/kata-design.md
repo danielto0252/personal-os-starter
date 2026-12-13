@@ -85,12 +85,12 @@ If the output is the running log, create `OS/_system/kata-log.md` with the line
 
 ## Dry run
 
-Run the `kata` skill now (it is in `OS/.agents/skills/kata/`) on this week, using the data
-Phase B collected. Mark this entry `(dry run)` in the log. Then ask: "What would you change?"
+Run the `kata` skill now in **dry run** mode (it is in `OS/.agents/skills/kata/`): the window
+is the last 7 days, so it sees everything Phase B collected. Then ask: "What would you change?"
 Adjust the template from the answer and, if the change was large, run it once more. **Two
 rounds at most.**
 
 Replace `{{kata day}}` in the root `AGENTS.md` (rituals table) with the chosen day.
 
-Finish: add a decision-log entry "Kata designed" with the day and the sections, update
-`onboarding.md` (Phase C `done`), and commit.
+Finish: add a decision-log entry "Kata designed" with the day and the sections, then go
+straight to the close of setup (it commits).
