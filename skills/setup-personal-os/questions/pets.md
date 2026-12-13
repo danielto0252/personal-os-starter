@@ -6,7 +6,8 @@ section of the family module instead; ask once in Phase A.
 **Opening (brain dump):** "Tell me about your animals: who they are, their routines, their
 health, and what caring for them looks like week to week."
 
-File one section per animal. Then ask the core questions the dump did not answer.
+File one `### <name>` section per animal under the charter's "Standing facts", with the
+sub-topics below as bold lines inside it. Then ask the core questions the dump did not answer.
 
 ## Core
 1. **Basics.** Name, species and breed, age or birthday, weight if known.

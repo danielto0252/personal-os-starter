@@ -90,5 +90,7 @@ Phase B collected. Mark this entry `(dry run)` in the log. Then ask: "What would
 Adjust the template from the answer and, if the change was large, run it once more. **Two
 rounds at most.**
 
+Replace `{{kata day}}` in the root `AGENTS.md` (rituals table) with the chosen day.
+
 Finish: add a decision-log entry "Kata designed" with the day and the sections, update
 `onboarding.md` (Phase C `done`), and commit.

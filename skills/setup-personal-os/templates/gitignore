@@ -1,5 +1,7 @@
 # Search index: a cache, rebuilt on demand
 .os-search/
+__pycache__/
+*.pyc
 
 # OS junk
 .DS_Store

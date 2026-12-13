@@ -8,8 +8,10 @@ sharpen these; that is expected.
 tell me where you want it to be in a few years, and anything you want to move on in the next
 three months."
 
-File each vision into the area charter's `<!-- vision -->` block. Hold the quarter goals in the
-conversation until question 3, then write them.
+File each vision into the area charter's `<!-- vision -->` block (create the Vision section
+from `templates/module-charter.md` if it was removed). Hold the quarter goals in the
+conversation until question 3, then write them. This step **drafts** `focus.md`; the close of
+Phase B finalises it.
 
 ## Core
 1. **Vision per area.** For any area the dump did not cover: "In a few years, what does good

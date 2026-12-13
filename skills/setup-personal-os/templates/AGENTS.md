@@ -44,11 +44,11 @@ Status: _active_ = being worked now; _scaffolded_ = charter written, little cont
 | [`focus.md`](focus.md) | This quarter's focus: what gets attention and what does not. Set by the quarterly review. |
 | [`connections.md`](connections.md) | Every app and service the OS can reach or defers to. |
 | [`decisions/log.md`](decisions/log.md) | Append-only record of decisions and why. |
-| [`inbox.md`](inbox.md) or the email label in `connections.md` | Phone captures waiting to be sorted by `sweep-inbox`. |
+| The inbox named in [`connections.md`](connections.md) | Phone captures waiting to be sorted by `sweep-inbox`. |
 | [`profile/`](profile/) | Who {{owner}} is: about, values and goals, principles. |
 | [`life/`](life/) | The life-area modules. |
 | [`tools/`](tools/) | Helper tools, such as `os-search`. |
-| [`archives/`](archives/) | Old things kept out of the way, by year. |
+| `archives/` | Old things kept out of the way, by year. Created on first use. |
 | [`_system/`](_system/) | OS internals: kata template and log, garden log, adapters. |
 | [`GARDEN.md`](GARDEN.md) | This OS's own drift and clutter checks, run by `garden`. |
 

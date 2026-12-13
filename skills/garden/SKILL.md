@@ -24,7 +24,8 @@ Never copy the checks into this file.
 - **Orphans:** markdown files that no other file links to and that are not a charter, the
   root files, or a log. Propose linking or archiving.
 - **Empty structure:** folders with no files, and charter sections that are still only a
-  template placeholder (`{{...}}`).
+  template placeholder (`{{...}}`). While `_system/onboarding.md` exists, placeholders in areas
+  not yet `done` are expected: skip them.
 - **Secrets check:** anything that looks like a password, a long digit string that could be an
   account or ID number, or an API key. Flag it at the top of the report; propose replacing it
   with "kept in <place>".

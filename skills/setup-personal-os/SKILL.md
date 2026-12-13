@@ -38,23 +38,42 @@ Scaffolding takes five minutes; filling takes a few sessions.
 - **Use the owner's words** for values, visions and reasons. Tidy grammar; do not rewrite meaning.
 - **Date anything that can go stale**: "as of YYYY-MM-DD".
 - **Never store secrets**: passwords, account numbers, card numbers, ID or tax numbers, door
-  codes. If the owner offers one, say you will record only where it is kept.
+  codes. If the owner offers one, say you will record only where it is kept, and do not
+  repeat the secret back in your reply.
+- **When an app is not reachable** (calendar, task app): record the fact and date in the
+  module, and tell the owner in one line what to add to the app themselves.
+- **Quarters:** "this quarter" is the current calendar quarter, unless fewer than 3 weeks of
+  it are left; then plan for the next quarter.
 - **Other people's private details**: record what the owner needs, ask before recording
   anything sensitive about someone else.
 - **Watch the energy.** If answers get short, offer to stop. Mark the area `partial` in
   `onboarding.md` with which core questions are left, commit, and tell the owner how to resume
   ("say: continue my OS setup").
-- **Commit after each area**: `git add -A && git commit -m "onboarding: <area>"`.
+- **After each step, every time:** update `onboarding.md` first, then
+  `git add -A && git commit -m "onboarding: <step>"`.
+
+## Placeholders
+
+Templates contain `{{...}}` placeholders. They are the to-fill list:
+- In Phase A, fill what the answers already cover and **leave the other placeholders in
+  place**, including whole charter sections (vision, goal, standing facts). Phase B fills them.
+- At the end of an area's own interview, delete any placeholder or section in that area's
+  files that is still unfilled. After onboarding, no `{{` may remain anywhere (`garden` flags it).
+- `{{kata day}}` stays until Phase C sets it.
 
 ## Phase A - scaffold
 
 Ask these one at a time:
 1. "What is your name, and what should I call you?"
-2. "In one or two sentences, who are you and what is going on in your life right now?"
+2. "In one or two sentences, who are you and what is going on in your life right now? And what
+   do you hope this OS will do for you?" (The second half is the "Why" of the first decision.)
 3. "Which of these areas do you want in your OS? career, finances, health, family, pets, home,
    hobbies, projects, travel. Add any I missed." (Offer: pets can be its own area or part of
    family.)
-4. "Which apps do you already use for calendar, tasks or reminders, and notes?"
+4. "Which apps do you already use for calendar, tasks or reminders, notes, and documents
+   (a cloud drive or a folder)?" Then check which of them you can actually reach in this
+   harness (connectors, extensions, command-line tools) and record that honestly in
+   `connections.md`: "read", "read-write", or "not reachable: owner relays".
 5. "When you have a thought on your phone, where should it go so I can pick it up later? Two
    options: a file called inbox.md in a synced folder (Google Drive, iCloud, Dropbox), or an
    email to yourself with a label I can read." Recommend the synced file if the owner's harness
@@ -70,7 +89,7 @@ Then build the OS from `STARTER/skills/setup-personal-os/templates/`, replacing 
 |---|---|
 | `AGENTS.md` | `OS/AGENTS.md` (module map: one row per named area, status `scaffolded`) |
 | `CONTEXT.md` | `OS/CONTEXT.md` (one entry per area, with its edges) |
-| `focus.md` | `OS/focus.md` (leave the placeholders until Phase B closes) |
+| `focus.md` | `OS/focus.md` (placeholders stay; the goals step drafts it, Phase B close finalises it) |
 | `decisions-log.md` | `OS/decisions/log.md` (first entry: "Set up this OS") |
 | `connections.md` | `OS/connections.md` (rows from answers 4-6; drop rows that do not apply) |
 | `profile-about-me.md`, `profile-values-goals.md`, `profile-principles.md` | `OS/profile/about-me.md`, `values-goals.md`, `principles.md` |
@@ -102,7 +121,8 @@ sessions; we can stop any time and pick up later."
 
 Work through the steps in `onboarding.md` in this order: **profile, goals**, then the owner's
 areas in this order where present: **projects, family, pets, health, home, hobbies, finances,
-career, travel**, then any custom areas.
+career, travel**, then any custom areas. Profile and goals always come first; after that the
+owner may pick any area next. On resume, offer the first open step and let them choose another.
 
 For each step, open `STARTER/skills/setup-personal-os/questions/<area>.md` and follow it:
 opening dump, file, core questions not yet answered, optional questions while the owner is
@@ -110,15 +130,23 @@ engaged. For a custom area with no question bank, use the same shape: an opening
 5 core questions you write from the charter sections (purpose, what good looks like, standing
 facts, a vision, how the OS should help).
 
-After each area:
-- Set the module's status in the root `AGENTS.md` to `active` if it now has real content.
+After each area's own interview (done or partial):
+- Set the module's status in the root `AGENTS.md` to `active`. (Visions and goals written in
+  the goals step do not change status; only the area's own interview does.) A skipped area
+  stays `scaffolded`.
 - Fill the area's line in `CONTEXT.md` if it sharpened.
-- Remove any charter section that is still only a placeholder.
-- Update `onboarding.md` (`done`, `partial` with notes, or `skipped`) and commit.
+- If the area is done, delete unfilled placeholders and sections (see Placeholders). If
+  partial, leave them: they mark what is left.
+- Update `onboarding.md` (`done`, `partial` with notes, or `skipped`), then commit.
+
+**Question banks shape the content inside the charter.** When a bank says "one section per
+person" or "one section per animal", put those as `###` sections under the charter's
+"Standing facts". Keep the charter's other sections (Purpose, Vision, Goal, How the OS should help).
 
 **Close of Phase B:**
-1. Write `focus.md` from the goals step (quarter, 1-3 items, maintained areas, not this
-   quarter, how we will know).
+1. Finalise `focus.md` (drafted in the goals step): check it against what the area interviews
+   taught, and fill every section (quarter, 1-3 items, maintained areas, not this quarter, how
+   we will know).
 2. Fill the "Who {{owner}} is" summary in the root `AGENTS.md` from the profile.
 3. Show a one-screen summary: what the OS now knows, by area, in one line each, and the three
    biggest gaps (add them to `profile/about-me.md` "To learn over time").
