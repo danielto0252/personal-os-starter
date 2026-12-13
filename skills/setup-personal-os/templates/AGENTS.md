@@ -48,9 +48,10 @@ Status: _active_ = being worked now; _scaffolded_ = charter written, little cont
 | [`profile/`](profile/) | Who {{owner}} is: about, values and goals, principles. |
 | [`life/`](life/) | The life-area modules. |
 | [`tools/`](tools/) | Helper tools, such as `os-search`. |
-| `reviews/` | This year's quarterly and annual reviews. Moved to the durable home each January. Created on first use. |
-| `archives/` | Old things kept out of the way, by year. Created on first use. |
+| `reviews/` | Quarterly reviews, one file each. Created on first use. |
+| `archives/` | Old things kept out of the way. Created on first use. |
 | [`_system/`](_system/) | OS internals: kata template and log, garden log, pending list, adapters. |
+| `import/` | Documents dropped in for the agent to read. Ignored by git; delete after use. |
 | [`GARDEN.md`](GARDEN.md) | This OS's own drift and clutter checks, run by `garden`. |
 
 ## House rules (how the agent behaves here)
@@ -75,8 +76,16 @@ Status: _active_ = being worked now; _scaffolded_ = charter written, little cont
     where they are kept instead. Be careful with other people's private details. Push only
     to a private remote.
 11. **Sync visibly.** Pull at the start of real work; offer to commit and push at wrap-up.
-12. **Search before reading.** For "what do we know about X", run `tools/os-search/os-search "X"`
-    first and read only the returned line ranges.
+12. **Search before reading.** For "what do we know about X", run
+    `tools/os-search/os-search query "X"` first and read only the returned line ranges.
+13. **Status at session start.** In the first reply of a session, say in one line what is due,
+    and nothing if nothing is:
+    - kata overdue (last real entry in `_system/kata-log.md` older than 8 days);
+    - inbox entries waiting (the inbox named in `connections.md`);
+    - lines in `_system/pending.md`;
+    - quarterly review due (a new quarter has started and `reviews/` has no file for the last one).
+    Example: "Due: kata (10 days), 3 inbox entries, quarterly review for Q1." Then answer the
+    owner's actual message.
 
 ## Rituals (skills in `.agents/skills/`)
 
@@ -85,10 +94,20 @@ Status: _active_ = being worked now; _scaffolded_ = charter written, little cont
 | `sweep-inbox` | Start of a session, when the inbox has entries | Routes each phone capture to its home |
 | `kata` | {{kata day}} each week | Weekly review, shaped by `_system/kata-template.md` |
 | `garden` | On demand, and inside each kata | Finds drift, stale facts and clutter; proposes fixes |
-| `quarterly-review` | Start of each quarter; `annual` mode in January | Lookback, reflection, new focus and goals; year-end consolidation |
+| `quarterly-review` | Start of each quarter | Lookback, reflection, new focus and goals |
+| `setup-personal-os` | To add a new life area | Creates the charter and runs the area's interview |
 
-## Year-end consolidation
+## Old memories: an open design question
 
-Files that grow all year carry `<!-- log-lifecycle: annual -->` on their first line. At the
-annual review each one is distilled, moved in full to the durable home
-(**{{durable home}}**), and reset to its header. One copy, never two.
+This OS is meant to stay the **brain and the machinery**: what is true now, what matters, and
+how the agent helps. It is not meant to grow forever with every past event and finished log.
+Logs (the kata log, the decision log, the garden log, finished project notes) will pile up.
+
+**Not designed yet, on purpose.** After about a year of real use, decide with the agent:
+- What counts as an "old memory" here (finished events, past years' logs, closed projects)?
+- Where should it go instead (a notes app, a cloud folder, a separate archive repo)?
+- What stays behind so the OS keeps working (still-binding decisions, last-done dates, the latest stance)?
+- When does it happen (once a year, at a quarterly review)?
+
+Until then: keep everything, let `garden` archive what is clearly dead, and note in
+`decisions/log.md` when the pile starts to slow things down. That is the signal to design this.

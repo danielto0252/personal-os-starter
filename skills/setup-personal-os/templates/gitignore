@@ -3,6 +3,17 @@
 __pycache__/
 *.pyc
 
+# Documents dropped in for the agent to read (never committed)
+import/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.heic
+
+# The starter kit, during setup
+_starter/
+
 # OS junk
 .DS_Store
 *.swp

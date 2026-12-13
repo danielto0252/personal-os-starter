@@ -108,6 +108,21 @@ class IndexTests(unittest.TestCase):
         hits = json.loads(buf.getvalue())
         self.assertEqual(hits[0]["path"], "life/pets/AGENTS.md")
 
+    def test_command_words_search_when_followed_by_terms(self):
+        write(self.root, "life/health/AGENTS.md", "# Health\n## Checkups\nDoctor appointment in March.\n")
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            main(["--root", str(self.root), "--json", "doctor", "appointment"])
+        self.assertEqual(json.loads(buf.getvalue())[0]["heading"], "Checkups")
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            main(["--root", str(self.root), "query", "--json", "doctor"])
+        self.assertEqual(json.loads(buf.getvalue())[0]["heading"], "Checkups")
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = main(["doctor", "--root", str(self.root)])
+        self.assertEqual((code, buf.getvalue().strip()), (0, "ok"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -11,4 +11,4 @@ charter; this file holds the layer above them.
 - **{{goal}}** - {{why}}.
 
 ## What a good year looks like
-{{A few lines. The annual review compares the year against this.}}
+{{A few lines. The first quarterly review of each year compares the year just ended against this.}}

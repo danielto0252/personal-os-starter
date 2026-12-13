@@ -11,8 +11,10 @@ skill empties it into the OS. The inbox is a **queue, not a log**: after a sweep
 ## 1. Read the inbox
 `connections.md` names the channel:
 - **Synced file:** read `inbox.md` at the path given. If the harness cannot reach that path in
-  this session, say so in one line and stop.
-- **Email label:** search the owner's mail for the label given (read only).
+  this session, say so in one line, point to "Workspace and trust" in
+  `_system/adapters/gemini.md`, and stop.
+- **Email label:** search the owner's mail for the label given. Read only, except for the
+  relabelling in step 3.
 If it is empty, say "Inbox empty" in one line and stop.
 
 ## 2. Route every entry

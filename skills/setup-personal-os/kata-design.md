@@ -16,7 +16,8 @@ Record: day, and the window as "<day> to <day>".
 
 ## 2. Sections
 Show the default menu with a one-line description each, then ask what to keep, drop, reorder
-or add.
+or add. Sections marked **fixed** cannot be dropped, because other rituals read them; say so
+if the owner tries. The owner may still reword or reorder them.
 
 **Default sections, in order:**
 1. **Since last kata** - what happened this week, drafted by the agent from the OS's own record
@@ -27,9 +28,11 @@ or add.
    the tracker number where there is one.
 4. **The week ahead** - what is coming: dated items from the modules and the calendar if
    reachable.
-5. **Stance by area** - one priority for the coming week per active area. Short.
-6. **Capture** - anything to file, schedule or remind. Each item goes to its home (calendar,
-   task app, a module file).
+5. **Stance by area** (fixed) - one priority for the coming week per active area. Short. The next
+   kata scores it, and the quarterly review reads the follow-through.
+6. **Capture and pending** (fixed) - anything to file, schedule or remind; each item goes to its
+   home (calendar, task app, a module file). Also clears `_system/pending.md`: ask which items
+   the owner has added to their apps.
 7. **One question** - one gap question from the profile's "To learn over time" list or a thin
    charter section. Skippable.
 
@@ -50,11 +53,9 @@ does the agent get it from?" Write that as the section's rule.
 module files). Can your agent also reach your calendar or task app? If so, I'll include them."
 Record the list. Only include sources the harness can actually reach; check `connections.md`.
 
-## 4. Output form
-"Where should each kata be saved? I suggest one running log, `_system/kata-log.md`, newest at
-the bottom." Alternative: one file per week in `_system/kata/YYYY-MM-DD.md`.
-Either way the log file carries the `<!-- log-lifecycle: annual -->` marker and is rotated at
-the annual review.
+## 4. Output
+Every kata is appended to one running log, `_system/kata-log.md`, newest at the bottom. (One
+file is easy to search and to read back at the quarterly review.)
 
 ## 5. Length
 "How long should a kata be? I suggest one screen, about 300 words, excluding your answers."
@@ -71,7 +72,7 @@ still fits.
 
 - **Day:** <day>
 - **Window:** <day> to <day>
-- **Output:** <_system/kata-log.md | _system/kata/YYYY-MM-DD.md>
+- **Output:** _system/kata-log.md
 - **Length cap:** <n> words
 - **Recap sources:** <list>
 
@@ -80,8 +81,7 @@ still fits.
 ...
 ```
 
-If the output is the running log, create `OS/_system/kata-log.md` with the line
-`<!-- log-lifecycle: annual -->` and a `# Kata log` header.
+Create `OS/_system/kata-log.md` with a `# Kata log` header if it does not exist.
 
 ## Dry run
 

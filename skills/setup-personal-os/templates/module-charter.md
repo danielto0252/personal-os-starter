@@ -3,8 +3,10 @@
 <!--
 Module charter. One per life area, at life/<area>/AGENTS.md.
 The agent loads the nearest charter when work happens in this folder, so this file IS the
-area's context. Fill each section from what the owner said. Delete a section rather than
-leave it empty. Remove this comment once the charter has real content.
+area's context. Fill each section from what the owner said. Follow the setup skill's
+Placeholders rules: Purpose, Vision, Goal, Standing facts and How the OS should help always
+stay (write "(not yet known)" if empty); other empty sections are deleted. Remove this
+comment once the charter has real content.
 -->
 
 {{One or two sentences: what this area is for {{owner}}, and why it matters now.}}

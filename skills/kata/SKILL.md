@@ -47,28 +47,32 @@ Work through the template's sections in order, following each section's rule. Fo
 show the draft, let the owner correct or add, then move on. Keep the whole kata within the
 template's length cap (the owner's answers do not count toward it).
 
+**Stance** and **Capture and pending** always run, even if the template lacks them: other
+rituals depend on them. Add them at the end if missing, and tell the owner.
+
 Standard behaviours for common sections:
 - **Wins:** a durable win gets filed to its module (career wins to career, and so on).
 - **Focus check:** one line per focus item: on track, behind or ahead, with the number.
 - **Stance:** one priority per active area. A stance is for the week; it does not change goals
   or focus. If the owner starts reshaping a goal, say that belongs to the quarterly review.
-- **Capture:** route each item to its home: an event to the calendar, a to-do to the task app,
-  a fact to its module. Ask before creating anything in another app.
-- **Pending list:** if `_system/pending.md` has items (things the owner was asked to add to an
-  app the agent cannot reach), ask which were added and delete those lines.
+- **Capture and pending:** route each item to its home: an event to the calendar, a to-do to
+  the task app, a fact to its module. Ask before creating anything in another app; if the app is
+  not reachable, add the item to `_system/pending.md`. Then, if `_system/pending.md` has older
+  items, ask which were added and delete those lines.
 - **One question:** pick a real gap (the profile's "To learn over time" list, a thin charter
   section). Skippable. File the answer immediately and say where. If there is no real gap,
   skip the section; never invent a question.
 
 ## 5. Log and close
 
-Write the entry to the template's output:
+Append the entry to `_system/kata-log.md` (create it with a `# Kata log` header if missing):
 
 ```
 ## Kata YYYY-MM-DD
 Window: <start> to <end>
 <one short block per section, in order>
-Scored vs last stance: <for each area in last week's stance: done / partly / not>
+Scored vs last stance: <for each area in the last real entry's stance: done / partly / not;
+  or "no previous stance">
 ```
 
 The "Scored vs last stance" line is what the quarterly review reads to see follow-through.

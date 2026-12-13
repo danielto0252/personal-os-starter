@@ -195,9 +195,24 @@ class Index:
 
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
-    commands = {"query", "reindex", "stats", "doctor"}
-    if not argv or argv[0] not in commands | {"-h", "--help"}:
+    # Global options may come before or after the command.
+    root_args: list[str] = []
+    if "--root" in argv:
+        i = argv.index("--root")
+        root_args = argv[i : i + 2]
+        del argv[i : i + 2]
+    # A command word is a command only when nothing but flags follows it, so
+    # `os-search doctor appointment` searches. Use `query` to search one such word:
+    # `os-search query doctor`.
+    commands = {"reindex", "stats", "doctor"}
+    is_command = bool(argv) and (
+        argv[0] == "query"
+        or argv[0] in {"-h", "--help"}
+        or (argv[0] in commands and all(a.startswith("-") for a in argv[1:]))
+    )
+    if not is_command:
         argv.insert(0, "query")
+    argv = root_args + argv
 
     parser = argparse.ArgumentParser(prog="os-search", description=__doc__)
     parser.add_argument("--root", help="OS repo root (default: two folders above this tool)")
@@ -212,12 +227,6 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--full", action="store_true", help="rebuild from scratch")
     sub.add_parser("stats", help="file and chunk counts")
     sub.add_parser("doctor", help="check the index for problems")
-    # Global options may come before or after the command.
-    if "--root" in argv:
-        i = argv.index("--root")
-        root_args = argv[i : i + 2]
-        del argv[i : i + 2]
-        argv = root_args + argv
     args = parser.parse_args(argv)
 
     index = Index(find_root(args.root))

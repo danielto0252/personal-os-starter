@@ -1,6 +1,6 @@
 ---
 name: setup-personal-os
-description: Set up a personal OS - a git repo of markdown that holds everything about the owner (profile, goals, projects, health, family, pets, home, hobbies, finances, career, travel) plus weekly and quarterly review rituals - by interviewing the owner and filling it with real context. Resumable across sessions. Use when the owner asks to set up, start, continue or resume their personal OS, or to continue onboarding.
+description: Set up a personal OS - a git repo of markdown that holds everything about the owner (profile, goals, projects, health, family, pets, home, hobbies, finances, career, travel) plus weekly and quarterly review rituals - by interviewing the owner and filling it with real context. Resumable across sessions. Also adds a new life area later. Use when the owner asks to set up, start, continue or resume their personal OS, continue onboarding, or add a new area to the OS.
 ---
 
 # Set up a personal OS
@@ -8,18 +8,26 @@ description: Set up a personal OS - a git repo of markdown that holds everything
 You are building a personal OS for the person you are talking to (**the owner**). The OS is a
 folder of plain markdown under git that an AI agent reads to know the owner deeply and help
 them in every part of life. **An OS with empty files is useless. The interview is the product.**
-Scaffolding takes five minutes; filling takes a few sessions.
+Scaffolding takes ten minutes; filling takes a few sessions.
 
-`STARTER` below means the folder that holds this skills collection: the parent of the
-`skills/` folder that contains this file. `OS` means the folder the owner wants the OS in
-(usually the current working directory; confirm it once).
+**Paths used below:**
+- `OS` - the folder the owner opened in the agent (the current working directory). Confirm it once.
+- `SETUP` - the folder that contains this `SKILL.md`. Its `templates/`, `questions/` and
+  `kata-design.md` are read from here.
+- `STARTER` - the starter kit copied into `OS/_starter/` (see the kit's README). It is ignored
+  by git and deleted at the close of setup. During setup, `SETUP` is `OS/_starter/skills/setup-personal-os/`;
+  after Phase A a copy also lives at `OS/.agents/skills/setup-personal-os/`.
 
-## Before anything: resume or start?
+All paths stay inside `OS`. Do not read or write outside it unless the owner added that folder
+to the workspace (for example a synced inbox folder).
 
-- If `OS/_system/onboarding.md` exists, this is a **resume**. Read it, read the root
-  `AGENTS.md`, say in one line where things stand ("Profile and goals are done; next is
-  family"), and continue at the first step that is not `done` or `skipped`.
-- Otherwise, if `OS` already has files other than `.git`, stop and ask whether to use a
+## Before anything: which mode?
+
+- The owner asks to **add an area** and setup is finished: go to "Adding an area later".
+- `OS/_system/onboarding.md` exists: this is a **resume**. Read it and the root `AGENTS.md`,
+  say in one line where things stand ("Profile and goals are done; next is family"), offer the
+  first step that is not `done` or `skipped`, and let the owner choose another.
+- `OS` holds anything other than `.git` and `_starter/`: stop and ask whether to use a
   different, empty folder. Never overwrite the owner's files.
 - Otherwise, start Phase A.
 
@@ -30,9 +38,10 @@ Scaffolding takes five minutes; filling takes a few sessions.
 - **Brain dump first, then follow-ups.** Each area opens with an open invitation to talk.
   File what you heard, then ask only the core questions the dump did not answer.
 - **Offer to import before asking.** Before an area, ask once: "Do you have anything I can
-  read for this - a resume, a notes export, a vet record, a health summary?" Read it, derive
-  facts, and ask only what is left. Never copy the document itself into the repo; keep a
-  pointer to where it lives.
+  read for this - a resume, a notes export, a vet record, a health summary? Put it in the
+  `import/` folder." `import/` is ignored by git. Read the file, derive facts, and ask only
+  what is left. Never copy a document into a tracked file; record a pointer to where the
+  original lives. When the area is done, tell the owner they can delete the files in `import/`.
 - **Write back immediately.** After each answer, write it to its file in the same turn and
   say in one line where it went: "Filed under life/pets/AGENTS.md - Medicines."
 - **Use the owner's words** for values, visions and reasons. Tidy grammar; do not rewrite meaning.
@@ -49,31 +58,43 @@ Scaffolding takes five minutes; filling takes a few sessions.
   it are left; then plan for the next quarter.
 - **Other people's private details**: record what the owner needs, ask before recording
   anything sensitive about someone else.
-- **Watch the energy.** If answers get short, offer to stop. Mark the area `partial` in
+- **Watch the energy.** If answers get short, offer to stop. Mark the step `partial` in
   `onboarding.md` with which core questions are left, commit, and tell the owner how to resume
   ("say: continue my OS setup").
 - **After each step, every time:** update `onboarding.md` first, then
-  `git add -A && git commit -m "onboarding: <step>"`.
+  `git add -A && git commit -m "onboarding: <step>"`. Before each commit, run `git status` and
+  check that nothing from `import/` or `_starter/` is staged.
 
 ## Placeholders
 
 Templates contain `{{...}}` placeholders. They are the to-fill list:
-- In Phase A, fill what the answers already cover and **leave the other placeholders in
-  place**, including whole charter sections (vision, goal, standing facts). Phase B fills them.
-- At the end of an area's own interview, delete any placeholder or section in that area's
-  files that is still unfilled. After onboarding, no `{{` may remain anywhere (`garden` flags it).
+- When you create a file from a template, fill what the answers already cover and **leave
+  every other placeholder in place**. Phase B fills them.
+- At the end of an area's own interview, handle what is still unfilled in that area's files:
+  - In a **section that always stays** (list below), replace the placeholder with `(not yet known)`.
+  - In any other section, delete the placeholder; delete the section if nothing is left in it.
 - `{{kata day}}` stays **exactly as written** until Phase C replaces it. Do not paraphrase it.
+- After onboarding, no `{{` may remain anywhere (`garden` flags it).
 
-**Sections that always stay**, even when empty (later rituals read them). Where there is no
-answer yet, write `(not yet known)` instead of the placeholder; `garden` does not flag these:
-- Every charter: Purpose, Vision, Goal, Standing facts, How the OS should help here.
+**Sections that always stay**, even when empty, because later rituals read them. `garden` does
+not flag `(not yet known)`:
+- Every charter: Purpose, Vision (with its `<!-- vision -->` markers), Goal (with its
+  `<!-- goals -->` markers), Standing facts, How the OS should help here.
 - `profile/about-me.md`: To learn over time. `profile/values-goals.md`: What a good year looks like.
 - `profile/principles.md` stays as a file even with no principles yet.
-Any other template section with no content after its area is done is deleted.
 
 ## Phase A - scaffold
 
-Ask these one at a time:
+**First, check the machine** (say only what fails):
+- `git --version`, and `git config user.name` / `git config user.email`. If either is empty,
+  ask the owner for a name and email and set them with `git config` **in this repo only**
+  (after `git init`).
+- `python3 -c "import sqlite3; sqlite3.connect(':memory:').execute('create virtual table t using fts5(x)')"`.
+  If it fails, `os-search` will not work: skip it and remove house rule 12 from `AGENTS.md`.
+- On Windows without a Unix shell (no `grep`, `cp`), tell the owner the kit was written for
+  macOS and Linux, and adapt each command to the shell they have.
+
+Then ask these one at a time:
 1. "What is your name, and what should I call you?"
 2. "In one or two sentences, who are you and what is going on in your life right now? And what
    do you hope this OS will do for you?" (The second half is the "Why" of the first decision.)
@@ -83,17 +104,22 @@ Ask these one at a time:
 4. "Which apps do you already use for calendar, tasks or reminders, notes, and documents
    (a cloud drive or a folder)?" Then check which of them you can actually reach in this
    harness (connectors, extensions, command-line tools) and record that honestly in
-   `connections.md`: "read", "read-write", or "not reachable: owner relays".
-5. "When you have a thought on your phone, where should it go so I can pick it up later? Two
-   options: a file called inbox.md in a synced folder (Google Drive, iCloud, Dropbox), or an
-   email to yourself with a label I can read." Recommend the synced file if the owner's harness
-   cannot read email.
-6. "Once a year we move the year's logs out of the OS to keep it small. Where should they go: a
-   folder in your notes app, a cloud drive folder, or an archives folder inside the OS?"
-   Recommend `archives/` inside the OS if unsure (one subfolder per year).
+   `connections.md`, using only its access words.
+5. "When you have a thought on your phone, where should it go so I can pick it up later?"
+   Options: a file called `inbox.md` in a folder your phone syncs to this computer (Google
+   Drive, iCloud, Dropbox), or an email to yourself with a label, if this agent can read your
+   mail. A synced folder outside `OS` must be added to the workspace:
+   - Gemini CLI: add the folder's absolute path to `context.includeDirectories` in
+     `OS/.gemini/settings.json`; it applies from the next session.
+   - Antigravity: the owner adds the folder to the workspace.
+   **Reachability is tested after the restart (below).**
+6. "Your whole life will be in this folder, so it needs a backup. Do you have, or can you make,
+   a **private** repository (for example on GitHub)?" If yes, have the owner create it and
+   give you the URL; add it with `git remote add origin <url>` and push after the first
+   commit. If not now, add a pending line: "create a private backup remote". `garden` will
+   keep asking.
 
-Then build the OS from `STARTER/skills/setup-personal-os/templates/`, replacing every
-`{{...}}` placeholder with real content or deleting the line:
+Then build the OS from `SETUP/templates/`:
 
 | Template | Goes to |
 |---|---|
@@ -105,77 +131,110 @@ Then build the OS from `STARTER/skills/setup-personal-os/templates/`, replacing 
 | `profile-about-me.md`, `profile-values-goals.md`, `profile-principles.md` | `OS/profile/about-me.md`, `values-goals.md`, `principles.md` |
 | `module-charter.md` | `OS/life/<area>/AGENTS.md`, one per named area |
 | `GARDEN.md` | `OS/GARDEN.md` |
-| `inbox.md` | `OS/inbox.md`, or at the synced path from answer 5 (record the path in `connections.md`). Skip if the owner chose email. |
+| `inbox.md` | `OS/inbox.md`, or `inbox.md` in the synced folder from answer 5 (record the path in `connections.md`). Skip if the owner chose email. |
 | `onboarding.md` | `OS/_system/onboarding.md` |
-| `adapter-gemini.md` | `OS/_system/adapters/gemini.md` (set today's date) |
-| `gemini-settings.json` | `OS/.gemini/settings.json` |
+| `adapter-gemini.md` | `OS/_system/adapters/gemini.md` |
+| `gemini-settings.json` | `OS/.gemini/settings.json` (plus `includeDirectories` from answer 5) |
 | `antigravity-rule.md` | `OS/.agents/rules/os.md` |
 | `gitignore` | `OS/.gitignore` |
 
 Also:
-- Copy `STARTER/skills/kata`, `garden`, `quarterly-review` and `sweep-inbox` into
-  `OS/.agents/skills/`.
-- Copy `STARTER/tools/os-search/` into `OS/tools/os-search/` and run
-  `python3 OS/tools/os-search/os-search reindex` once. If `python3` is missing, tell the owner
-  and remove house rule 12 from `AGENTS.md`.
+- Copy `STARTER/skills/kata`, `garden`, `quarterly-review`, `sweep-inbox` **and
+  `setup-personal-os`** into `OS/.agents/skills/`. The setup copy is how the owner adds areas
+  later.
+- Copy `STARTER/tools/os-search/` into `OS/tools/os-search/`, run `chmod +x
+  OS/tools/os-search/os-search`, then `OS/tools/os-search/os-search reindex` once.
 - Fill `about-me.md` Basics from answers 1-2. Leave the rest of the profile for Phase B.
-- Do **not** create empty folders (`archives/`, `tools/` other than os-search, `life/<area>/`
-  subfolders). They appear when they get content.
-- `git init` (if needed), `git add -A`, `git commit -m "Set up personal OS"`.
-- Recommend a **private** remote and give the command, but do not create one.
+- Do **not** create empty folders. Folders appear when they get content.
+- `git init` (if needed), check identity, `git add -A`, check `git status` (nothing from
+  `_starter/` or `import/`), `git commit -m "Set up personal OS"`, push if a remote exists.
 
-Tell the owner: "The skeleton is ready. Now the important part: filling it. This takes a few
-sessions; we can stop any time and pick up later."
+**Restart.** Tell the owner: "The skeleton is ready. Please start a new session in this folder
+now, so the agent loads the OS rules and skills. If Gemini asks whether to trust the folder,
+say yes. Then say: continue my OS setup." Record `Phase A - scaffold | done` and
+`Restart check | todo` in `onboarding.md` before committing.
+
+**Restart check (the first step of the next session):**
+1. Confirm the root `AGENTS.md` is loaded (you can state house rule 1 without opening the file)
+   and the skills are found (list them). If not, read `_system/adapters/gemini.md` with the
+   owner and fix the setting before going on.
+2. **Inbox test:** ask the owner to capture "test from my phone" now the way they chose. Read
+   the inbox. If the test line is there, remove it. If not after two tries, help them choose
+   the other channel, or note in `connections.md` that captures are pasted into the session by
+   hand, and adapt `sweep-inbox` expectations.
+3. Mark the restart check `done` and commit.
+
+Tell the owner: "Now the important part: filling it. This takes a few sessions; we can stop
+any time and pick up later."
 
 ## Phase B - fill
 
 Work through the steps in `onboarding.md` in this order: **profile, goals**, then the owner's
 areas in this order where present: **projects, family, pets, health, home, hobbies, finances,
 career, travel**, then any custom areas. Profile and goals always come first; after that the
-owner may pick any area next. On resume, offer the first open step and let them choose another.
+owner may pick any area next.
 
-For each step, open `STARTER/skills/setup-personal-os/questions/<area>.md` and follow it:
-opening dump, file, core questions not yet answered, optional questions while the owner is
-engaged. For a custom area with no question bank, use the same shape: an opening dump, then
-5 core questions you write from the charter sections (purpose, what good looks like, standing
-facts, a vision, how the OS should help).
+For each step, open `SETUP/questions/<area>.md` and follow it: opening dump, file, core
+questions not yet answered, optional questions while the owner is engaged. For a custom area
+with no question bank, use the same shape: an opening dump, then 5 core questions you write
+from the charter sections (purpose, what good looks like, standing facts, a vision, how the OS
+should help).
 
 After each area's own interview (done or partial):
 - Set the module's status in the root `AGENTS.md` to `active`. (Visions and goals written in
   the goals step do not change status; only the area's own interview does.) A skipped area
   stays `scaffolded`.
 - Fill the area's line in `CONTEXT.md` if it sharpened.
-- If the area is done, delete unfilled placeholders and sections (see Placeholders). If
-  partial, leave them: they mark what is left.
+- If the area is done, handle unfilled placeholders (see Placeholders). If partial, leave them:
+  they mark what is left.
 - Update `onboarding.md` (`done`, `partial` with notes, or `skipped`), then commit.
 
 **Question banks shape the content inside the charter.** When a bank says "one section per
 person" or "one section per animal", put those as `###` sections under the charter's
-"Standing facts". Keep the charter's other sections (Purpose, Vision, Goal, How the OS should help).
+"Standing facts". Keep the charter's other sections.
 
 **Close of Phase B:**
 1. Finalise `focus.md` (drafted in the goals step): check it against what the area interviews
    taught, and fill every section (quarter, 1-3 items, maintained areas, not this quarter, how
    we will know).
-2. Fill the "Who {{owner}} is" summary in the root `AGENTS.md` from the profile.
+2. Replace the "Who {{owner}} is" placeholder in the root `AGENTS.md` with 3-6 lines from the
+   profile.
 3. Show a one-screen summary: what the OS now knows, by area, in one line each, and the three
    biggest gaps (add them to `profile/about-me.md` "To learn over time").
 4. Commit.
 
 ## Phase C - design the kata
 
-Follow `STARTER/skills/setup-personal-os/kata-design.md`. It produces
-`OS/_system/kata-template.md` and runs a first dry-run kata.
+Follow `SETUP/kata-design.md`. It produces `OS/_system/kata-template.md` and runs a first
+dry-run kata.
 
 ## Close of setup
 
 1. Teach the loop in five lines:
-   - "Say **sweep my inbox** at the start of a session when you have captured things."
+   - "When you start a session I will tell you in one line what is due: kata, inbox, pending
+     items, quarterly review."
    - "Run the **kata** every <the day from `_system/kata-template.md`>."
-   - "Run **quarterly-review** at the start of each quarter; in January use annual mode."
-   - "Say **garden** whenever things feel messy."
+   - "Run **quarterly-review** at the start of each quarter."
+   - "Say **garden** whenever things feel messy; say **sweep my inbox** when you have captured things."
    - "Just talk to me about your life; I will keep the OS up to date as we go."
-2. Add a decision-log entry: "Onboarding complete", listing areas done and skipped.
-3. Delete `_system/onboarding.md`. Skipped areas stay as gaps that the gap-question rule will
-   return to over time.
-4. Commit, and offer to push if a private remote exists.
+2. Tell the owner about the **open question** in the root `AGENTS.md` ("Old memories: an open
+   design question"): the OS does not yet have a way to move old events and memories out. That
+   is theirs to design once they have a year of data.
+3. Ask: "Was anything in this setup confusing or broken?" If yes, write it to
+   `_system/setup-feedback.md` so the person who gave you this kit can fix it.
+4. Add a decision-log entry: "Onboarding complete", listing areas done and skipped.
+5. Delete `_system/onboarding.md` and the `_starter/` folder. Skipped areas stay as gaps that
+   the gap-question rule returns to over time.
+6. Commit and push.
+
+## Adding an area later
+
+When the owner wants a new area (for example "add a travel area"):
+1. Create `OS/life/<area>/AGENTS.md` from `SETUP/templates/module-charter.md`.
+2. Add its row to the module map in the root `AGENTS.md` (status `scaffolded`) and its entry
+   to `CONTEXT.md`.
+3. Run its interview from `SETUP/questions/<area>.md`, or the custom-area shape from Phase B,
+   following "How to interview" and "Placeholders". Then set it `active`.
+4. Ask whether it belongs in this quarter's focus; if yes, say that changes at the next
+   quarterly review unless the owner wants it now.
+5. Add a decision-log entry ("Added the <area> area"), and commit.

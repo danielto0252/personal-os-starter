@@ -16,7 +16,6 @@ the meaning was fuzzy.
 - **Focus** - what this quarter's attention goes to, across areas. Lives in `focus.md`.
 - **Kata** - the weekly review ritual. Its shape lives in `_system/kata-template.md`.
 - **Capture** - a raw note sent to the inbox, waiting to be routed by `sweep-inbox`.
-- **Durable home** - where a year's logs go after the annual review.
 - **Pointer** - a one-line reference to something that lives elsewhere (an app, a document).
 
 ## The areas

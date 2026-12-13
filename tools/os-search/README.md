@@ -4,6 +4,7 @@ Keyword search over this OS's markdown (SQLite FTS5, Python 3 standard library o
 
 ```
 tools/os-search/os-search "dog vaccines"              # default command is query
+tools/os-search/os-search query doctor                # one word that is also a command: say query
 tools/os-search/os-search --module life/home "boiler"
 tools/os-search/os-search --include-archived "2026 review"
 tools/os-search/os-search --json "budget"

@@ -14,7 +14,8 @@ generic pass. The skill owns the ritual (scope, propose, confirm, log); this fil
 
 ### 1. Freshness
 For every module charter and profile file: when was it last changed (`git log -1 --format=%cs -- <file>`)?
-Flag an **active** module not touched in 60 days, and any profile file not touched in 120 days.
+Flag an **active** module not touched in 60 days, any profile file not touched in 120 days, and a
+`focus.md` whose quarter has ended.
 Propose one question to refresh it, not a rewrite.
 
 ### 2. Staleness anchors

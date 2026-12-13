@@ -10,8 +10,8 @@ and writes through that app and never keeps its own copy (house rule 3).
 | Tasks and reminders | {{task app}} | {{...}} | {{...}} | |
 | Notes | {{notes app}} | {{...}} | {{...}} | |
 | Documents | {{drive or folder}} | {{...}} | read only | Pointers only, never copies |
-| Phone capture inbox | {{synced inbox.md path, or email label}} | {{...}} | read, then clear | Swept by `sweep-inbox` |
-| Durable home (year-end) | {{notes folder / drive folder / archives/}} | {{...}} | write new files only | Used by the annual review |
+| Phone capture inbox | {{synced inbox.md path, or email label}} | {{...}} | read-write | Swept by `sweep-inbox`: entries are removed (file) or relabelled (email) |
+| Backup | {{private remote URL host, or "none yet"}} | git push | read-write | `garden` checks the last push |
 
 **Access words** (use only these):
 - **read-write** - the agent can read and change it (still asks before outward actions).

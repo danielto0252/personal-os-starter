@@ -3,8 +3,9 @@
 Everything in this OS is plain markdown that says "the agent". This file holds the only
 harness-specific wiring. If you change harness, write a new adapter beside this one.
 
-Checked against the vendors' docs on {{YYYY-MM-DD}}. These tools change fast: if something
-stops loading, check their current docs first.
+The kit author checked these paths against the vendors' docs on 2026-12-12; they were not
+re-checked on this machine. These tools change fast: if something stops loading, check their
+current docs first.
 
 ## Context discovery
 - **Canonical file:** `AGENTS.md`, at the root and in each module folder. There is no second
@@ -22,6 +23,14 @@ stops loading, check their current docs first.
   was written). Check with `gemini skills list` or `/skills`.
 - Antigravity: workflows (slash commands) live in `.agents/workflows/`. To start a ritual
   with a slash command, add a one-line workflow that says "run the kata skill".
+
+## Workspace and trust
+- Both harnesses limit file access to the open folder. Folders outside it (a synced inbox) must
+  be added: Gemini CLI `context.includeDirectories` in `.gemini/settings.json`; Antigravity:
+  add the folder to the workspace.
+- Gemini CLI asks whether to trust a new folder. Untrusted folders skip
+  `.gemini/settings.json`, so `AGENTS.md` would not load. Trust this folder.
+- Settings and skills load at session start. After changing them, start a new session.
 
 ## Guardrails
 Neither harness reads a permission file from this OS. Set them in the harness:

@@ -1,4 +1,3 @@
-<!-- log-lifecycle: annual -->
 # Decisions log
 
 Append-only. Newest at the bottom. One entry per meaningful decision: one that binds future
@@ -6,8 +5,6 @@ choices or that you would want to remember the reason for in a year.
 
 Never edit an old entry to change its meaning. When a decision is replaced, add a new entry
 and put a `**Superseded by YYYY-MM-DD.**` banner on the old one.
-
-At the annual review this file is moved to the durable home and reset to this header.
 
 ## Entry format
 
