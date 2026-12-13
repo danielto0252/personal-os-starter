@@ -46,6 +46,8 @@ class IndexTests(unittest.TestCase):
         write(self.root, "life/home/AGENTS.md", "# Home\n## Maintenance\nBoiler service yearly.\n")
         write(self.root, "archives/2025/kata-log 2025.md", "# Old\nBoiler was replaced.\n")
         write(self.root, ".agents/skills/kata/SKILL.md", "# Kata\nBoiler mention in a skill.\n")
+        write(self.root, "_starter/README.md", "# Kit\nBoiler mention in the kit.\n")
+        write(self.root, "import/notes.md", "# Import\nBoiler mention in an import.\n")
 
     def tearDown(self):
         self.tmp.cleanup()

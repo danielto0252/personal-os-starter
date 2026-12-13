@@ -15,15 +15,20 @@ Scaffolding takes ten minutes; filling takes a few sessions.
 - `SETUP` - the folder that contains this `SKILL.md`. Its `templates/`, `questions/` and
   `kata-design.md` are read from here.
 - `STARTER` - the starter kit copied into `OS/_starter/` (see the kit's README). It is ignored
-  by git and deleted at the close of setup. During setup, `SETUP` is `OS/_starter/skills/setup-personal-os/`;
-  after Phase A a copy also lives at `OS/.agents/skills/setup-personal-os/`.
+  by git and deleted at the close of setup. In Phase A, `SETUP` is `OS/_starter/skills/setup-personal-os/`.
+  From the restart on, use the installed copy `OS/.agents/skills/setup-personal-os/`; only the
+  ritual skills and `os-search` are copied from `STARTER`.
 
 All paths stay inside `OS`. Do not read or write outside it unless the owner added that folder
 to the workspace (for example a synced inbox folder).
 
 ## Before anything: which mode?
 
-- The owner asks to **add an area** and setup is finished: go to "Adding an area later".
+- The owner asks to **add an area**:
+  - setup is finished: go to "Adding an area later";
+  - onboarding is still running: add a `todo` row for it to `onboarding.md` (before "Phase B
+    close"), create its charter and module-map row now (steps 1-2 of "Adding an area later"),
+    commit, and offer to interview it now or in its turn.
 - `OS/_system/onboarding.md` exists: this is a **resume**. Read it and the root `AGENTS.md`,
   say in one line where things stand ("Profile and goals are done; next is family"), offer the
   first step that is not `done` or `skipped`, and let the owner choose another.
@@ -51,9 +56,10 @@ to the workspace (for example a synced inbox folder).
   repeat the secret back in your reply.
 - **When an app is not reachable** (calendar, task app): tell the owner in one line what to
   add to the app themselves, and add one line to `_system/pending.md`
-  (`- YYYY-MM-DD - add to <app>: <item>`; create the file on first use). The kata clears it.
-  Standing facts (a birthday, a medicine interval) still belong in the module; one-off events
-  and to-dos do not.
+  (format: `- YYYY-MM-DD - <what the owner must do>`, for example
+  `- 2027-01-04 - add to Google Calendar: vet visit 12 Jan`; create the file on first use). The
+  kata clears it. Standing facts (a birthday, a medicine interval) still belong in the module;
+  one-off events and to-dos do not.
 - **Quarters:** "this quarter" is the current calendar quarter, unless fewer than 3 weeks of
   it are left; then plan for the next quarter.
 - **Other people's private details**: record what the owner needs, ask before recording
@@ -70,9 +76,13 @@ to the workspace (for example a synced inbox folder).
 Templates contain `{{...}}` placeholders. They are the to-fill list:
 - When you create a file from a template, fill what the answers already cover and **leave
   every other placeholder in place**. Phase B fills them.
-- At the end of an area's own interview, handle what is still unfilled in that area's files:
+- At the end of an area's own interview (and at the end of the profile step, for `profile/`
+  files), handle what is still unfilled in that area's files:
   - In a **section that always stays** (list below), replace the placeholder with `(not yet known)`.
+    For a Goal with no goal yet, the whole content between the `<!-- goals -->` markers is
+    `(not yet known)`; drop the "Scored at" and "Tracker" lines.
   - In any other section, delete the placeholder; delete the section if nothing is left in it.
+  - Delete the template's HTML guidance comments, and "Files in this module" if it lists nothing.
 - `{{kata day}}` stays **exactly as written** until Phase C replaces it. Do not paraphrase it.
 - After onboarding, no `{{` may remain anywhere (`garden` flags it).
 
@@ -81,7 +91,7 @@ not flag `(not yet known)`:
 - Every charter: Purpose, Vision (with its `<!-- vision -->` markers), Goal (with its
   `<!-- goals -->` markers), Standing facts, How the OS should help here.
 - `profile/about-me.md`: To learn over time. `profile/values-goals.md`: What a good year looks like.
-- `profile/principles.md` stays as a file even with no principles yet.
+- `profile/principles.md` stays as a file even with no principles yet: its list is `(not yet known)`.
 
 ## Phase A - scaffold
 
@@ -108,16 +118,19 @@ Then ask these one at a time:
 5. "When you have a thought on your phone, where should it go so I can pick it up later?"
    Options: a file called `inbox.md` in a folder your phone syncs to this computer (Google
    Drive, iCloud, Dropbox), or an email to yourself with a label, if this agent can read your
-   mail. A synced folder outside `OS` must be added to the workspace:
+   mail. The synced folder must be **outside** `OS` (so its contents are never committed) and
+   added to the workspace:
    - Gemini CLI: add the folder's absolute path to `context.includeDirectories` in
-     `OS/.gemini/settings.json`; it applies from the next session.
+     `OS/.gemini/settings.json`; it applies from the next session. The path is specific to
+     this computer; on a new computer, update it.
    - Antigravity: the owner adds the folder to the workspace.
    **Reachability is tested after the restart (below).**
 6. "Your whole life will be in this folder, so it needs a backup. Do you have, or can you make,
    a **private** repository (for example on GitHub)?" If yes, have the owner create it and
    give you the URL; add it with `git remote add origin <url>` and push after the first
-   commit. If not now, add a pending line: "create a private backup remote". `garden` will
-   keep asking.
+   commit. If not now, add the pending line `- <today> - create a private backup remote and
+   tell the agent its URL`, and set the Backup row in `connections.md` to `none yet`. `garden`
+   will keep asking.
 
 Then build the OS from `SETUP/templates/`:
 
@@ -138,6 +151,9 @@ Then build the OS from `SETUP/templates/`:
 | `antigravity-rule.md` | `OS/.agents/rules/os.md` |
 | `gitignore` | `OS/.gitignore` |
 
+For apps the owner does not use, keep the row with App `none` (so "no task app" is recorded),
+and drop rows only for things that do not apply at all.
+
 Also:
 - Copy `STARTER/skills/kata`, `garden`, `quarterly-review`, `sweep-inbox` **and
   `setup-personal-os`** into `OS/.agents/skills/`. The setup copy is how the owner adds areas
@@ -151,8 +167,11 @@ Also:
 
 **Restart.** Tell the owner: "The skeleton is ready. Please start a new session in this folder
 now, so the agent loads the OS rules and skills. If Gemini asks whether to trust the folder,
-say yes. Then say: continue my OS setup." Record `Phase A - scaffold | done` and
-`Restart check | todo` in `onboarding.md` before committing.
+say yes. Then say: continue my OS setup." Check that `onboarding.md` shows `Phase A - scaffold`
+as `done` and `Restart check` as `todo` before committing.
+
+If the first message of the next session is about something else, answer it, then offer to
+run the restart check before anything else in the OS.
 
 **Restart check (the first step of the next session):**
 1. Confirm the root `AGENTS.md` is loaded (you can state house rule 1 without opening the file)
@@ -223,7 +242,8 @@ dry-run kata.
 3. Ask: "Was anything in this setup confusing or broken?" If yes, write it to
    `_system/setup-feedback.md` so the person who gave you this kit can fix it.
 4. Add a decision-log entry: "Onboarding complete", listing areas done and skipped.
-5. Delete `_system/onboarding.md` and the `_starter/` folder. Skipped areas stay as gaps that
+5. Delete `_system/onboarding.md` and the `_starter/` folder, then run
+   `tools/os-search/os-search reindex --full` so search no longer sees the kit. Skipped areas stay as gaps that
    the gap-question rule returns to over time.
 6. Commit and push.
 

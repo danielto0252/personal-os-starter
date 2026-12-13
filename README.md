@@ -47,6 +47,7 @@ Setup installs all of these into your OS folder (`.agents/skills/` and `tools/`)
    ```
    mkdir ~/my-os
    cp -R /path/to/personal-os-starter ~/my-os/_starter
+   rm -rf ~/my-os/_starter/.git
    cd ~/my-os
    ```
    The agent can only read inside the folder you open, which is why the kit goes inside.

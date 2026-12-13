@@ -1,6 +1,6 @@
 # Focus: {{quarter, for example Q1 2027}}
 
-Set {{YYYY-MM-DD}} at {{setup | the quarterly review}}. Reviewed at the next quarterly review.
+Set {{YYYY-MM-DD}} at {{setup, or the quarterly review: write the one that applies}}. Reviewed at the next quarterly review.
 
 The one central surface for priorities. Goals live in each module's charter; this file says
 how attention is split across them this quarter.

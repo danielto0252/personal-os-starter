@@ -17,7 +17,7 @@ from pathlib import Path
 
 SCHEMA_VERSION = 1
 INDEX_DIR = ".os-search"
-SKIP_DIRS = {".git", ".os-search", ".agents", ".gemini", "node_modules", "tools"}
+SKIP_DIRS = {".git", ".os-search", ".agents", ".gemini", "node_modules", "tools", "_starter", "import"}
 ARCHIVE_DIR = "archives"
 HEADING = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")
 FENCE = re.compile(r"^\s*(```|~~~)")

@@ -31,4 +31,4 @@ One question at a time. Every question can be skipped.
 9. **Strengths and blind spots.** What are you reliably good at? Where do you tend to trip?
    -> about-me, as two short lists.
 10. **Off limits.** Is there anything you do not want the OS to track or bring up?
-    -> about-me: a short "Do not track" line. Respect it everywhere.
+    -> about-me: a "Do not track" line under Basics. Respect it everywhere.

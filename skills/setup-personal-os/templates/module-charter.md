@@ -9,11 +9,11 @@ stay (write "(not yet known)" if empty); other empty sections are deleted. Remov
 comment once the charter has real content.
 -->
 
-{{One or two sentences: what this area is for {{owner}}, and why it matters now.}}
+{{One or two sentences: what this area is for the owner, and why it matters now.}}
 Created {{YYYY-MM-DD}}.
 
 ## Purpose
-{{What the OS is trying to help {{owner}} achieve in this area. One short paragraph.}}
+{{What the OS is trying to help the owner achieve in this area. One short paragraph.}}
 
 ## What this module covers
 - **{{Sub-area}}** - {{one line}}.
