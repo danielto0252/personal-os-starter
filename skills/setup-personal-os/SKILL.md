@@ -136,7 +136,7 @@ Then build the OS from `SETUP/templates/`:
 
 | Template | Goes to |
 |---|---|
-| `AGENTS.md` | `OS/AGENTS.md` (module map: one row per named area, status `scaffolded`) |
+| `root-agents-template.md` | `OS/AGENTS.md` (module map: one row per named area, status `scaffolded`) |
 | `CONTEXT.md` | `OS/CONTEXT.md` (one entry per area, with its edges) |
 | `focus.md` | `OS/focus.md` (placeholders stay; the goals step drafts it, Phase B close finalises it) |
 | `decisions-log.md` | `OS/decisions/log.md` (first entry: "Set up this OS") |
@@ -149,7 +149,7 @@ Then build the OS from `SETUP/templates/`:
 | `adapter-gemini.md` | `OS/_system/adapters/gemini.md` |
 | `gemini-settings.json` | `OS/.gemini/settings.json` (plus `includeDirectories` from answer 5) |
 | `antigravity-rule.md` | `OS/.agents/rules/os.md` |
-| `gitignore` | `OS/.gitignore` |
+| `gitignore` | `OS/.gitignore`, written **last** in Phase A, after everything is copied from `_starter/` |
 
 For apps the owner does not use, keep the row with App `none` (so "no task app" is recorded),
 and drop rows only for things that do not apply at all.
@@ -160,6 +160,8 @@ Also:
   later.
 - Copy `STARTER/tools/os-search/` into `OS/tools/os-search/`, run `chmod +x
   OS/tools/os-search/os-search`, then `OS/tools/os-search/os-search reindex` once.
+- From here on, nothing reads `_starter/`: some harnesses do not let the agent read files that
+  `.gitignore` ignores.
 - Fill `about-me.md` Basics from answers 1-2. Leave the rest of the profile for Phase B.
 - Do **not** create empty folders. Folders appear when they get content.
 - `git init` (if needed), check identity, `git add -A`, check `git status` (nothing from
@@ -181,7 +183,12 @@ run the restart check before anything else in the OS.
    the inbox. If the test line is there, remove it. If not after two tries, help them choose
    the other channel, or note in `connections.md` that captures are pasted into the session by
    hand, and adapt `sweep-inbox` expectations.
-3. Mark the restart check `done` and commit.
+3. **Import test:** ask the owner to put any small file in `import/` (create the folder). Read
+   it. If the file tool refuses because the file is ignored by git, read it with a shell
+   command instead (`cat`; for a PDF, a text-extraction command if one is installed), with the
+   owner's approval, and note in `_system/adapters/gemini.md` that imports are read that way.
+   Then delete the test file.
+4. Mark the restart check `done` and commit.
 
 Tell the owner: "Now the important part: filling it. This takes a few sessions; we can stop
 any time and pick up later."

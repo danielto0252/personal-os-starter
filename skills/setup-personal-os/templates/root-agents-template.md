@@ -83,7 +83,8 @@ Status: _active_ = being worked now; _scaffolded_ = charter written, little cont
     - kata overdue (last real entry in `_system/kata-log.md` older than 8 days);
     - inbox entries waiting (the inbox named in `connections.md`);
     - lines in `_system/pending.md`;
-    - quarterly review due (a new quarter has started and `reviews/` has no file for the last one).
+    - quarterly review due (the quarter named in `focus.md` has ended and `reviews/` has no file
+      for it).
     Example: "Due: kata (10 days), 3 inbox entries, quarterly review for Q1." Then answer the
     owner's actual message.
 

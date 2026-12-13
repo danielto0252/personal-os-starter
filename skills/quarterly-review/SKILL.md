@@ -7,8 +7,9 @@ description: Run the quarterly review of this personal OS - look back over the q
 
 The kata keeps the week on track; the quarterly review decides what the quarter is for.
 
-**Which quarter:** the most recent quarter that has ended and has no file in `reviews/`. If
-today is still inside that quarter, say so and ask whether to run it early. If more than one
+**Which quarter:** the quarter named in `focus.md`. It is due once that quarter has ended and
+`reviews/` has no file for it. If today is still inside it, say so and ask whether to run it
+early. (An OS set up in late December with a Q1 focus has nothing to review on 1 January.) If more than one
 quarter was missed, review only the latest and say plainly that older ones were skipped.
 
 **First review of a year** (the quarter just ended is Q4): also read the year's other review
@@ -47,8 +48,10 @@ Every confirmed carried item leaves with one verdict: **commit with a date**, **
 
 ## 3. Look ahead - goals, visions, focus
 
-1. Find every vision and goal: `grep -rn "^<!-- vision -->" --include="*.md" .` and the same
-   for `^<!-- goals -->`. The grep is the index.
+1. Find every vision and goal:
+   `grep -rn "^<!-- vision -->" --include="*.md" --exclude-dir=.agents --exclude-dir=_starter --exclude-dir=import --exclude-dir=archives .`
+   and the same for `^<!-- goals -->`. The grep is the index. (`.agents/` holds the kit's
+   templates, which contain the same markers.)
 2. Score each goal against its tracker: hit, partly, missed. Say what the number was. Write the
    scores into the review file (step 4) **before** changing any goal block.
 3. Walk the visions: does each still hold? New dreams enter as new visions.

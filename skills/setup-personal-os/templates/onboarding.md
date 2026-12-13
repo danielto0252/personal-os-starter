@@ -8,7 +8,7 @@ Started: {{YYYY-MM-DD}}
 | Step | Status | Notes |
 |---|---|---|
 | Phase A - scaffold | done | |
-| Restart check | todo | Session loads AGENTS.md and skills; inbox test |
+| Restart check | todo | Session loads AGENTS.md and skills; inbox test; import test |
 | profile | todo | |
 | goals | todo | |
 {{one row per module the owner named, in the Phase B order}}

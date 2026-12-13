@@ -15,7 +15,8 @@ Never copy the checks into this file.
   `AGENTS.md`. If unclear, ask.
 - Called from the kata: the files changed in the kata window, plus the whole-repo checks that
   are cheap (freshness, map matches reality).
-- No argument: the whole repo, excluding `archives/` and `.git/`.
+- No argument: the whole repo, excluding `archives/`, `.git/`, `.agents/` (the installed
+  skills and their templates), `_starter/` and `import/`. Every check below uses this scope.
 
 ## 2. Generic pass (every run)
 - **Junk (SAFE tier, may be removed without asking):** empty files, `.DS_Store`, editor swap

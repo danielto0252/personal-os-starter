@@ -31,6 +31,9 @@ current docs first.
 - Gemini CLI asks whether to trust a new folder. Untrusted folders skip
   `.gemini/settings.json`, so `AGENTS.md` would not load. Trust this folder.
 - Settings and skills load at session start. After changing them, start a new session.
+- Files ignored by `.gitignore` (`import/`) may be hidden from the agent's file tools. If so,
+  the agent reads them with a shell command, with your approval. Antigravity: the related
+  setting is under Strict Mode / permissions; Gemini CLI: `context.fileFiltering.respectGitIgnore`.
 
 ## Guardrails
 Neither harness reads a permission file from this OS. Set them in the harness:
